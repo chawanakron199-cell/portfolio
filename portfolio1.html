@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio คนที่ 1 | นายชวนากร ไชยมี</title>
+    <style>
+        
+    @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Orbitron:wght@600;700;800&display=swap');
+
+    :root {
+        --bg-dark: #050914;
+        --bg-card: rgba(15, 23, 42, 0.72);
+        --bg-card-hover: rgba(30, 41, 59, 0.88);
+        --cyan: #00f2fe;
+        --blue: #4facfe;
+        --purple: #8b5cf6;
+        --pink: #ec4899;
+        --text-main: #f8fafc;
+        --text-muted: #94a3b8;
+        --border-glow: rgba(0, 242, 254, 0.32);
+        --border-subtle: rgba(148, 163, 184, 0.16);
+        --danger: #ef4444;
+        --success: #10b981;
+        --radius: 18px;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #050914; }
+    ::-webkit-scrollbar-thumb {
+        background: linear-gradient(180deg, var(--cyan), var(--purple));
+        border-radius: 10px;
+    }
+
+    body {
+        font-family: 'Prompt', sans-serif;
+        background-color: var(--bg-dark);
+        background-image: 
+            radial-gradient(circle at 12% 18%, rgba(79, 172, 254, 0.16) 0%, transparent 42%),
+            radial-gradient(circle at 88% 22%, rgba(139, 92, 246, 0.16) 0%, transparent 42%),
+            radial-gradient(circle at 50% 92%, rgba(0, 242, 254, 0.1) 0%, transparent 50%),
+            linear-gradient(rgba(0, 242, 254, 0.025) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(0, 242, 254, 0.025) 1px, transparent 1px);
+        background-size: 100% 100%, 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+        color: var(--text-main);
+        line-height: 1.7;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow-x: hidden;
+    }
+
+    /* Top Reading Progress Bar */
+    .scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        width: 0%;
+        background: linear-gradient(90deg, var(--cyan), var(--blue), var(--purple), var(--pink));
+        z-index: 999;
+        box-shadow: 0 0 10px var(--cyan);
+        transition: width 0.1s ease-out;
+    }
+
+    /* Ambient Floating Glow Orbs */
+    .ambient-orb {
+        position: fixed;
+        border-radius: 50%;
+        filter: blur(90px);
+        z-index: -1;
+        pointer-events: none;
+        animation: floatOrb 12s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 320px; height: 320px; background: rgba(0, 242, 254, 0.12); top: 10%; left: -80px; }
+    .orb-2 { width: 360px; height: 360px; background: rgba(139, 92, 246, 0.14); bottom: 10%; right: -80px; animation-delay: -5s; }
+
+    @keyframes floatOrb {
+        0% { transform: translate(0, 0) scale(1); }
+        100% { transform: translate(35px, -30px) scale(1.12); }
+    }
+
+    /* Compact Top Navbar */
+    header {
+        background: rgba(5, 9, 20, 0.85);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border-bottom: 1px solid var(--border-glow);
+        padding: 0.85rem 1.4rem;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    .nav-container {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .brand-logo {
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .brand-logo .logo-badge {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 1.2px;
+        color: #050914;
+        background: linear-gradient(135deg, var(--cyan), var(--blue));
+        padding: 6px 12px;
+        border-radius: 10px;
+        box-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
+    }
+
+    .brand-logo span {
+        font-size: 0.94rem;
+        font-weight: 600;
+        color: var(--text-main);
+    }
+
+    .nav-right-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .btn-login-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--border-subtle);
+        color: var(--text-main);
+        text-decoration: none;
+        padding: 7px 15px;
+        border-radius: 50px;
+        font-size: 0.86rem;
+        font-weight: 500;
+        transition: all 0.25s ease;
+    }
+
+    .btn-login-pill:hover {
+        background: rgba(0, 242, 254, 0.14);
+        border-color: var(--cyan);
+        color: var(--cyan);
+        box-shadow: 0 0 15px rgba(0, 242, 254, 0.25);
+    }
+
+    .menu-toggle-btn {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--border-subtle);
+        color: var(--text-main);
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        cursor: pointer;
+        transition: all 0.25s ease;
+    }
+
+    .menu-toggle-btn span {
+        display: block;
+        width: 19px;
+        height: 2px;
+        background: var(--text-main);
+        border-radius: 2px;
+        transition: all 0.3s ease;
+    }
+
+    .menu-toggle-btn:hover {
+        border-color: var(--cyan);
+        background: rgba(0, 242, 254, 0.12);
+        box-shadow: 0 0 12px rgba(0, 242, 254, 0.25);
+    }
+
+    /* Slide-out Drawer */
+    .menu-drawer {
+        position: fixed;
+        inset: 0;
+        background: rgba(5, 9, 20, 0.82);
+        backdrop-filter: blur(10px);
+        z-index: 200;
+        display: flex;
+        justify-content: flex-end;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+    }
+
+    .menu-drawer.open {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .menu-panel {
+        width: 100%;
+        max-width: 330px;
+        height: 100%;
+        background: linear-gradient(180deg, #0b1329 0%, #070c1a 100%);
+        border-left: 1px solid var(--border-glow);
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        transform: translateX(100%);
+        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        box-shadow: -10px 0 40px rgba(0, 0, 0, 0.75);
+    }
+
+    .menu-drawer.open .menu-panel {
+        transform: translateX(0);
+    }
+
+    .menu-panel-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 22px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .menu-panel-header h3 {
+        font-size: 1.05rem;
+        color: var(--cyan);
+        font-family: 'Orbitron', sans-serif;
+        margin: 0;
+    }
+
+    .close-drawer {
+        background: rgba(255, 255, 255, 0.08);
+        border: none;
+        color: white;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        font-size: 1.2rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s;
+    }
+
+    .close-drawer:hover {
+        background: var(--danger);
+        transform: rotate(90deg);
+    }
+
+    .menu-links {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .menu-links a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 16px;
+        color: var(--text-main);
+        text-decoration: none;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border-subtle);
+        font-weight: 500;
+        transition: all 0.25s ease;
+    }
+
+    .menu-links a:hover, .menu-links a.active {
+        background: linear-gradient(90deg, rgba(0, 242, 254, 0.16), rgba(79, 172, 254, 0.16));
+        border-color: var(--cyan);
+        color: var(--cyan);
+        transform: translateX(4px);
+    }
+
+    .menu-auth-buttons {
+        margin-top: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border-subtle);
+    }
+
+    .user-status-pill {
+        background: rgba(16, 185, 129, 0.12);
+        border: 1px solid rgba(16, 185, 129, 0.4);
+        padding: 10px 14px;
+        border-radius: 12px;
+        font-size: 0.85rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 14px;
+    }
+
+    .status-dot {
+        width: 8px;
+        height: 8px;
+        background: var(--success);
+        border-radius: 50%;
+        box-shadow: 0 0 8px var(--success);
+        display: inline-block;
+        margin-right: 6px;
+        animation: pulseDot 1.8s infinite;
+    }
+
+    @keyframes pulseDot {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.4; transform: scale(1.35); }
+    }
+
+    /* Main Layout & Entrance Animation */
+    main {
+        width: min(100% - 32px, 1060px);
+        margin: 2rem auto;
+        flex: 1;
+    }
+
+    @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(18px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    section {
+        background: var(--bg-card);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        padding: 28px;
+        margin-bottom: 24px;
+        border-radius: var(--radius);
+        border: 1px solid var(--border-subtle);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.38);
+        transition: all 0.3s ease;
+        animation: fadeUp 0.55s ease both;
+    }
+
+    section:hover {
+        border-color: var(--border-glow);
+    }
+
+    h2 {
+        color: var(--text-main);
+        font-size: 1.3rem;
+        font-weight: 600;
+        margin-bottom: 1.1rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    h2::before {
+        content: '';
+        display: inline-block;
+        width: 5px;
+        height: 22px;
+        background: linear-gradient(180deg, var(--cyan), var(--purple));
+        border-radius: 4px;
+        box-shadow: 0 0 10px var(--cyan);
+    }
+
+    h3 {
+        color: var(--cyan);
+        font-size: 1.02rem;
+        font-weight: 500;
+        margin: 1.2rem 0 0.6rem;
+    }
+
+    /* Buttons */
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: linear-gradient(135deg, var(--blue), var(--purple));
+        color: white;
+        text-decoration: none;
+        padding: 10px 22px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        font-family: inherit;
+        font-size: 0.94rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+    }
+
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0 22px rgba(0, 242, 254, 0.45);
+        filter: brightness(1.1);
+    }
+
+    .btn-cyan {
+        background: linear-gradient(135deg, var(--cyan), var(--blue));
+        color: #050914;
+        font-weight: 600;
+        box-shadow: 0 4px 15px rgba(0, 242, 254, 0.32);
+    }
+
+    .btn-secondary {
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text-main);
+        border: 1px solid var(--border-subtle);
+        box-shadow: none;
+    }
+
+    .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.14);
+        border-color: var(--cyan);
+        box-shadow: 0 0 15px rgba(0, 242, 254, 0.2);
+    }
+
+    /* Toast Notification */
+    .toast {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        background: rgba(15, 23, 42, 0.96);
+        border: 1px solid var(--cyan);
+        color: white;
+        padding: 14px 22px;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 15px rgba(0, 242, 254, 0.35);
+        z-index: 999;
+        transform: translateY(120px);
+        opacity: 0;
+        transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        font-size: 0.92rem;
+    }
+
+    .toast.show {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    /* Back to Top Button */
+    .back-to-top {
+        position: fixed;
+        bottom: 24px;
+        left: 24px;
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        background: rgba(15, 23, 42, 0.85);
+        border: 1px solid var(--border-glow);
+        color: var(--cyan);
+        font-size: 1.1rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.3s ease;
+        z-index: 90;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    }
+    .back-to-top.visible {
+        opacity: 1;
+        pointer-events: auto;
+    }
+    .back-to-top:hover {
+        background: var(--cyan);
+        color: #050914;
+        transform: translateY(-3px);
+    }
+
+    footer {
+        background: rgba(5, 9, 20, 0.92);
+        border-top: 1px solid var(--border-subtle);
+        color: var(--text-muted);
+        text-align: center;
+        padding: 1.6rem 1rem;
+        font-size: 0.88rem;
+        margin-top: auto;
+    }
+
+    footer span {
+        color: var(--cyan);
+    }
+
+    @media (max-width: 480px) {
+        .brand-logo span { display: none; }
+        section { padding: 20px; }
+    }
+
+        main { width: min(100% - 32px, 940px); }
+        .profile-box {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+        .avatar-ring {
+            padding: 4px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, var(--cyan), var(--purple), var(--pink));
+            box-shadow: 0 0 28px rgba(0, 242, 254, 0.35);
+        }
+        .profile-box img {
+            display: block;
+            width: 195px;
+            height: 235px;
+            object-fit: cover;
+            border-radius: 16px;
+        }
+        .profile-details { flex: 1; min-width: 240px; }
+        .profile-quote {
+            background: rgba(0, 242, 254, 0.08);
+            border-left: 3px solid var(--cyan);
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: #bae6fd;
+            margin-bottom: 14px;
+            font-style: italic;
+        }
+        .profile-details p {
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            justify-content: space-between;
+        }
+        .profile-details p strong { color: var(--text-muted); font-weight: 400; }
+        .profile-details p:last-child { border-bottom: none; }
+
+        /* Animated Skill Progress Bars */
+        .skill-bars-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px 24px;
+        }
+        .skill-bar-head {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+            color: #e2e8f0;
+        }
+        .skill-bar-head span:last-child {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.82rem;
+            color: var(--cyan);
+        }
+        .skill-track {
+            width: 100%;
+            height: 9px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .skill-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--cyan), var(--blue), var(--purple));
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+            animation: growBar 1.1s ease-out;
+        }
+        @keyframes growBar { from { width: 0%; } }
+
+        /* Education Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 26px;
+            border-left: 2px solid rgba(0, 242, 254, 0.35);
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        .timeline-item { position: relative; }
+        .timeline-dot {
+            position: absolute;
+            left: -33px;
+            top: 4px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--cyan);
+            box-shadow: 0 0 10px var(--cyan);
+        }
+        .timeline-year {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.78rem;
+            color: var(--cyan);
+        }
+        .timeline-title { font-weight: 600; color: white; font-size: 0.98rem; }
+        .timeline-place { color: var(--text-muted); font-size: 0.88rem; }
+
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+        .work-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 18px;
+            transition: all 0.25s ease;
+        }
+        .work-card:hover {
+            border-color: var(--cyan);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        }
+        .work-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            color: var(--purple);
+            background: rgba(139, 92, 246, 0.16);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            padding: 2px 10px;
+            border-radius: 20px;
+            margin-bottom: 8px;
+        }
+        .work-card h4 { color: white; margin-bottom: 6px; }
+        .work-card p { color: var(--text-muted); font-size: 0.88rem; }
+
+        .school-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+        .school-card {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .school-card:hover {
+            border-color: var(--cyan);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+        }
+        .school-card a {
+            color: var(--text-main);
+            text-decoration: none;
+            display: block;
+            padding-bottom: 14px;
+        }
+        .school-img {
+            display: block;
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            margin-bottom: 12px;
+        }
+        .school-card h3 { margin: 0 12px 4px; color: white; }
+        .school-card p { color: var(--cyan); font-size: 0.85rem; }
+
+        .nav-bottom {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        @media (max-width: 650px) {
+            .school-grid, .works-grid, .skill-bars-grid { grid-template-columns: 1fr; }
+            .profile-box { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="brand-logo">
+                <div class="logo-badge">PORTFOLIO</div>
+                <span>วิทยาลัยเทคนิคนครสวรรค์</span>
+            </a>
+            <div class="nav-right-actions">
+                <a href="login.html" class="btn-login-pill" id="headerLoginBtn">
+                    <span>👤</span> เข้าสู่ระบบ
+                </a>
+                <button class="menu-toggle-btn" id="menuOpenBtn" aria-label="เปิดเมนู">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+
+    <main>
+        <section>
+            <h2>ข้อมูลส่วนตัว — Web Developer</h2>
+            <div class="profile-box">
+                <div class="avatar-ring">
+                    <img src="images/me.jpg" alt="รูปนักศึกษาคนที่ 1" width="195" height="235">
+                </div>
+                <div class="profile-details">
+                    <div class="profile-quote">“เรียนรู้เทคโนโลยีใหม่ๆ และพัฒนาตัวเองให้เก่งขึ้นในทุกๆ วัน”</div>
+                    <p><strong>ชื่อ-นามสกุล</strong> <span>นายชวนากร ไชยมี</span></p>
+                    <p><strong>ชื่อเล่น</strong> <span>พีช</span></p>
+                    <p><strong>ระดับชั้น</strong> <span>ปวส.1</span></p>
+                    <p><strong>โรงเรียนเดิม</strong> <span>โรงเรียนพระบางวิทยา</span></p>
+                    <p><strong>สถานศึกษาปัจจุบัน</strong> <span>วิทยาลัยเทคนิคนครสวรรค์</span></p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>ระดับทักษะและความสามารถ</h2>
+            <div class="skill-bars-grid">
+                <div class="skill-bar-item">
+                <div class="skill-bar-head"><span>การใช้คอมพิวเตอร์และซอฟต์แวร์</span><span>90%</span></div>
+                <div class="skill-track"><div class="skill-fill" style="width: 90%;"></div></div>
+            </div>
+<div class="skill-bar-item">
+                <div class="skill-bar-head"><span>การวางแผนกลยุทธ์และวิเคราะห์เกม</span><span>92%</span></div>
+                <div class="skill-track"><div class="skill-fill" style="width: 92%;"></div></div>
+            </div>
+<div class="skill-bar-item">
+                <div class="skill-bar-head"><span>การทำงานร่วมกันเป็นทีม</span><span>88%</span></div>
+                <div class="skill-track"><div class="skill-fill" style="width: 88%;"></div></div>
+            </div>
+<div class="skill-bar-item">
+                <div class="skill-bar-head"><span>การพัฒนาโครงสร้างเว็บ HTML5</span><span>82%</span></div>
+                <div class="skill-track"><div class="skill-fill" style="width: 82%;"></div></div>
+            </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>ผลงานและกิจกรรมเด่น</h2>
+            <div class="works-grid">
+                <div class="work-card">
+                <div class="work-badge">Web Project</div>
+                <h4>พัฒนาเว็บไซต์แนะนำตัวกลุ่ม</h4>
+                <p>ออกแบบโครงสร้าง HTML5 และระบบเชื่อมโยงหน้าเว็บโปรไฟล์</p>
+            </div>
+<div class="work-card">
+                <div class="work-badge">Teamwork</div>
+                <h4>การแข่งขันกีฬาและอีสปอร์ต</h4>
+                <p>ฝึกทักษะการสื่อสาร การวางแผน และการตัดสินใจร่วมกับทีม</p>
+            </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>เส้นทางประวัติการศึกษา</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">ระดับมัธยมศึกษา</div>
+                <div class="timeline-title">สำเร็จการศึกษาระดับมัธยมศึกษา</div>
+                <div class="timeline-place">โรงเรียนพระบางวิทยา</div>
+            </div>
+<div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">ระดับปัจจุบัน (ปวส.1)</div>
+                <div class="timeline-title">กำลังศึกษาระดับประกาศนียบัตรวิชาชีพชั้นสูง</div>
+                <div class="timeline-place">วิทยาลัยเทคนิคนครสวรรค์</div>
+            </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>สถานศึกษา</h2>
+            <div class="school-grid">
+                <div class="school-card">
+                    <a href="https://www.phrabang.ac.th/" target="_blank" rel="noopener noreferrer">
+                        <img class="school-img" src="images/school.jpg" alt="โรงเรียนพระบางวิทยา">
+                        <h3>โรงเรียนเดิม: พระบางวิทยา</h3>
+                        <p>คลิกเพื่อเข้าสู่เว็บไซต์โรงเรียน →</p>
+                    </a>
+                </div>
+                <div class="school-card">
+                    <a href="https://www.nkstec.ac.th/" target="_blank" rel="noopener noreferrer">
+                        <img class="school-img" src="images/school-current.png" alt="วิทยาลัยเทคนิคนครสวรรค์">
+                        <h3>สถานศึกษาปัจจุบัน: เทคนิคนครสวรรค์</h3>
+                        <p>คลิกเพื่อเข้าสู่เว็บไซต์สถานศึกษา →</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="nav-bottom">
+            <a class="btn btn-secondary" href="index.html">← กลับหน้าแรก</a>
+            <a class="btn btn-cyan" href="portfolio2.html">ดู Portfolio คนที่ 2 →</a>
+        </section>
+    </main>
+
+    <footer><p>Portfolio นักศึกษาคนที่ 1 — <span>นายชวนากร ไชยมี</span></p></footer>
+    
+    <button class="back-to-top" id="backToTop" title="กลับขึ้นด้านบน">↑</button>
+    <div id="toast" class="toast"></div>
+    <div class="menu-drawer" id="menuDrawer">
+        <div class="menu-panel">
+            <div class="menu-panel-header">
+                <h3>NAVIGATION</h3>
+                <button class="close-drawer" id="closeDrawer">&times;</button>
+            </div>
+            
+            <div id="drawerUserStatus" style="display: none;">
+                <div class="user-status-pill">
+                    <div><span class="status-dot"></span><span id="drawerLoggedName" style="color:#6ee7b7; font-weight:600;"></span></div>
+                    <button class="btn-secondary" id="drawerLogoutBtn" style="padding: 3px 10px; font-size: 0.75rem;">ออกจากระบบ</button>
+                </div>
+            </div>
+
+            <ul class="menu-links">
+                <li><a href="index.html" class="">🏠 หน้าแรก</a></li>
+                <li><a href="portfolio1.html" class="active">👨‍💻 Portfolio คนที่ 1 (พีช)</a></li>
+                <li><a href="portfolio2.html" class="">🎨 Portfolio คนที่ 2 (ฟลุ๊ค)</a></li>
+            </ul>
+
+            <div class="menu-auth-buttons" id="drawerAuthButtons">
+                <a href="login.html" class="btn btn-secondary" style="width:100%; text-align:center;">เข้าสู่ระบบ</a>
+                <a href="signup.html" class="btn btn-cyan" style="width:100%; text-align:center;">สมัครสมาชิก</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            if(!toast) return;
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3200);
+        }
+
+        // Scroll Progress & Back to Top
+        const progressBar = document.getElementById('scrollProgress');
+        const backToTopBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            if(progressBar && docHeight > 0) {
+                progressBar.style.width = ((scrollTop / docHeight) * 100) + '%';
+            }
+            if(backToTopBtn) {
+                if(scrollTop > 280) backToTopBtn.classList.add('visible');
+                else backToTopBtn.classList.remove('visible');
+            }
+        });
+        if(backToTopBtn) {
+            backToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        }
+
+        // Drawer Toggle
+        const drawer = document.getElementById('menuDrawer');
+        const openBtn = document.getElementById('menuOpenBtn');
+        const closeBtn = document.getElementById('closeDrawer');
+
+        if(openBtn) openBtn.addEventListener('click', () => drawer.classList.add('open'));
+        if(closeBtn) closeBtn.addEventListener('click', () => drawer.classList.remove('open'));
+        if(drawer) drawer.addEventListener('click', (e) => { if(e.target === drawer) drawer.classList.remove('open'); });
+
+        // User Auth State
+        const activeUser = localStorage.getItem('portfolioActiveUser');
+        if(activeUser) {
+            try {
+                const userObj = JSON.parse(activeUser);
+                const headerLoginBtn = document.getElementById('headerLoginBtn');
+                if(headerLoginBtn) {
+                    headerLoginBtn.innerHTML = '<span class="status-dot"></span> ' + userObj.username;
+                    headerLoginBtn.href = 'index.html#account';
+                }
+
+                const drawerUserStatus = document.getElementById('drawerUserStatus');
+                const drawerAuthButtons = document.getElementById('drawerAuthButtons');
+                if(drawerUserStatus) drawerUserStatus.style.display = 'block';
+                if(drawerAuthButtons) drawerAuthButtons.style.display = 'none';
+                document.getElementById('drawerLoggedName').textContent = userObj.fullname;
+            } catch(e) {}
+        }
+
+        const logoutHandler = function(){
+            localStorage.removeItem('portfolioActiveUser');
+            showToast('ออกจากระบบเรียบร้อยแล้ว กำลังรีเฟรช...');
+            setTimeout(() => window.location.reload(), 900);
+        };
+
+        const drawerLogoutBtn = document.getElementById('drawerLogoutBtn');
+        if(drawerLogoutBtn) drawerLogoutBtn.addEventListener('click', logoutHandler);
+    </script>
+
+</body>
+</html>
